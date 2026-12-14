@@ -1,11 +1,399 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<title>·</title>
-<style>html,body{margin:0;height:100%;background:#000}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AMANTE Handbuch</title>
+<style>
+:root{
+  --rot:#D02A1E; --rot-hell:#D72F22; --rot-tief:#C62819;
+  --gruen:#198576; --gruen-nacht:#354F50; --gruen-licht:#7EACA8;
+  --schwarz:#000; --weiss:#F4F1EC; --grau:#8a8580; --linie:#2a2725;
+  --fett:"HelveticaNeue-CondensedBlack","Helvetica Neue Condensed Black","Arial Narrow Bold",Impact,"Haettenschweiler","Arial Narrow",sans-serif;
+  --grotesk:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Times New Roman",Times,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--schwarz);color:var(--weiss);-webkit-text-size-adjust:100%}
+body{font-family:var(--grotesk);font-size:16px;line-height:1.5}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+.rot{color:var(--rot)}
+
+/* Titel */
+.titel{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px 24px}
+.titel .kopf,.titel .fuss{display:flex;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grau)}
+.titel h1{font-family:var(--fett);font-weight:900;color:var(--rot);text-transform:uppercase;line-height:.82;letter-spacing:-.01em;font-size:clamp(88px,27vw,420px);transform:scaleY(1.25);transform-origin:left center;margin:8vh 0}
+.titel .unter{font-family:var(--serif);font-size:clamp(20px,2.6vw,34px);max-width:22em;line-height:1.25}
+
+/* Abschnitte */
+section{border-top:1px solid var(--linie);padding:72px 28px 88px}
+.nr{font-family:var(--serif);font-size:15px;color:var(--grau);margin-bottom:10px}
+h2{font-family:var(--fett);font-weight:900;text-transform:uppercase;color:var(--rot);font-size:clamp(54px,11vw,150px);line-height:.86;margin-bottom:28px}
+.leit{font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);line-height:1.22;max-width:24em;margin-bottom:44px}
+p{max-width:38em;margin-bottom:14px;color:#d9d5cf}
+h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grau);font-weight:700;margin:40px 0 14px}
+ul.regeln{list-style:none;max-width:44em;border-top:1px solid var(--linie)}
+ul.regeln li{padding:13px 0 13px 44px;border-bottom:1px solid var(--linie);position:relative}
+ul.regeln li::before{content:attr(data-n);position:absolute;left:0;top:13px;font-family:var(--serif);color:var(--rot)}
+.beleg{font-size:12px;color:var(--grau);margin-top:8px;line-height:1.4}
+
+.raster{display:grid;gap:6px;grid-template-columns:repeat(4,1fr)}
+.raster.drei{grid-template-columns:repeat(3,1fr)}
+.raster.fuenf{grid-template-columns:repeat(5,1fr)}
+.raster figure{background:#0c0b0b;overflow:hidden}
+.raster.quadrat img{aspect-ratio:1/1;object-fit:cover}
+.raster.hoch img{aspect-ratio:4/5;object-fit:cover}
+figcaption{font-size:11px;color:var(--grau);padding:6px 2px 10px;line-height:1.35}
+
+/* Farbe */
+.farben{display:grid;grid-template-columns:2fr 2fr 2fr 1fr;gap:6px;max-width:980px}
+.farbe{min-height:260px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.farbe b{font-family:var(--fett);font-size:40px;letter-spacing:0;line-height:1}
+.f-rot{background:var(--rot);color:#000}
+.f-schwarz{background:#000;border:1px solid var(--linie)}
+.f-weiss{background:var(--weiss);color:#000}
+.f-gruen{background:linear-gradient(180deg,var(--gruen-nacht) 0 34%,var(--gruen) 34% 67%,var(--gruen-licht) 67%);color:#000}
+.messung{display:flex;gap:6px;margin-top:6px;max-width:980px}
+.messung div{flex:1;min-height:46px;font-size:11px;color:#000;padding:6px 8px}
+
+/* Herz */
+.herz-buehne{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:980px}
+.herz-buehne > div{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative}
+.herz-buehne svg{width:74%;aspect-ratio:1/1;height:auto}
+.auf-rot{background:var(--rot)}
+.auf-schwarz{background:#000;border:1px solid var(--linie)}
+.skizze{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.zeichen{font-family:var(--grotesk);font-weight:700;font-size:clamp(60px,10vw,130px);color:var(--rot);line-height:1}
+
+/* Schrift */
+.stimme{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:56px 0 28px;border-bottom:1px solid var(--linie);align-items:end}
+.stimme{overflow:hidden}
+.stimme small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grau);line-height:1.5}
+.s1{font-family:var(--fett);font-weight:900;color:var(--rot);text-transform:uppercase;font-size:clamp(60px,12vw,170px);line-height:.84;transform:scaleY(1.2);transform-origin:left bottom}
+.s2{font-family:var(--grotesk);font-weight:900;color:var(--rot);text-transform:uppercase;font-size:clamp(44px,8vw,110px);line-height:.9;letter-spacing:-.01em}
+.s3{transform:scaleX(1.22);transform-origin:left bottom;font-family:var(--serif);font-size:clamp(40px,7vw,96px);line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+.s4 span{font-family:var(--serif);font-size:clamp(16px,1.8vw,22px);background:#000;color:#fff;padding:2px 8px;line-height:1.7;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.s4{background:#3a3532;padding:24px;max-width:30em}
+
+/* Cover-Schema */
+.schema-reihe{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:1100px}
+.cover{aspect-ratio:1/1;position:relative;overflow:hidden;background:#151312}
+.cover .foto{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#1b1817 0 14px,#141211 14px 28px)}
+.cover .foto::after{content:"Foto: Blitz, Korn, Anschnitt";position:absolute;left:12px;top:10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6d6762}
+.cover .wort{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--grotesk);font-weight:900;color:var(--rot);opacity:.88;font-size:clamp(26px,5.4vw,76px);letter-spacing:-.01em;text-transform:uppercase;line-height:1}
+.cover .zeile{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:12px;align-items:baseline;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#fff}
+.cover .zeile i{font-family:var(--serif);font-style:normal;letter-spacing:.14em;margin-left:auto}
+.cover svg.gross{position:absolute;inset:4%;width:92%;height:92%}
+.cover.schwarz{background:#000}
+.cover .ansage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--fett);font-weight:900;color:var(--rot);text-transform:uppercase;font-size:clamp(30px,6.6vw,96px);line-height:.86;transform:scaleY(1.25)}
+
+/* Blitz */
+.blitz{max-width:980px;aspect-ratio:16/9;background:#000;border:1px solid var(--linie);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.blitz .w{font-family:var(--fett);font-weight:900;color:var(--rot);text-transform:uppercase;font-size:clamp(60px,15vw,220px);line-height:.84;transform:scaleY(1.25);text-align:center}
+.blitz button{position:absolute;left:14px;bottom:12px;background:none;border:1px solid var(--weiss);color:var(--weiss);font:700 11px var(--grotesk);letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;cursor:pointer}
+.blitz .warn{position:absolute;right:14px;bottom:16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grau)}
+.blitz{aspect-ratio:3/2}
+.blitz .w{font-size:clamp(90px,30vw,420px);white-space:nowrap}
+.blitz.aus .w{visibility:hidden}
+.blitz.um{background:#CB2214}
+.blitz.um .w{color:#000}
+
+/* Sprache */
+.saetze{max-width:980px}
+.saetze p{font-family:var(--serif);font-size:clamp(22px,3vw,40px);line-height:1.15;color:var(--weiss);max-width:none;padding:14px 0;border-bottom:1px solid var(--linie);margin:0}
+.saetze p small{display:block;font-family:var(--grotesk);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grau);margin-top:6px}
+
+/* Nicht */
+.nicht{display:grid;grid-template-columns:repeat(2,1fr);gap:0;max-width:980px;border-top:1px solid var(--linie)}
+.nicht div{padding:16px 0;border-bottom:1px solid var(--linie);font-size:clamp(18px,2.2vw,28px);font-family:var(--serif);text-decoration:line-through;text-decoration-color:var(--rot);text-decoration-thickness:2px}
+
+.offen li{color:#d9d5cf}
+footer{border-top:1px solid var(--linie);padding:28px;font-size:12px;color:var(--grau);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  section{padding:52px 18px 64px}.titel{padding:18px}
+  .raster,.raster.fuenf{grid-template-columns:repeat(2,1fr)}.raster.drei{grid-template-columns:repeat(2,1fr)}
+  .farben{grid-template-columns:1fr 1fr}.farbe{min-height:170px}
+  .herz-buehne,.schema-reihe,.nicht{grid-template-columns:1fr}
+  .stimme{grid-template-columns:1fr;gap:8px}.s1{margin-top:.4em}
+}
+@media (prefers-reduced-motion:reduce){.blitz.an,.blitz.an .w{animation:none}}
+</style>
 </head>
-<body></body>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="herz" viewBox="0 0 720 720">
+      <path d="M352 104 C300 14 120 -22 52 62 C12 150 62 300 112 424 C150 524 204 636 252 712 C326 598 432 470 524 368 C604 280 706 176 680 88 C656 6 500 2 432 62 C402 84 372 100 352 104 L244 266 L482 200 L392 332 L380 214" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="titel">
+  <div class="kopf"><span>Handbuch · Fassung 0.2</span><span>14.12.2026 · intern, Entwurf</span></div>
+  <div>
+    <h1>Amante</h1>
+    <p class="unter">Rot, Schwarz, Matrix-Grün. Ein Foto. Ein gebrochenes Herz. Die Gestaltungsregeln für das Label, abgelesen an dem, was es schon gibt.</p>
+  </div>
+  <div class="fuss"><span>Hot dance music</span><span>&lt;/3</span></div>
+</header>
+
+<section>
+  <div class="nr">00</div>
+  <h2>Wozu</h2>
+  <p class="leit">AMANTE sieht längst nach etwas aus. Dieses Handbuch schreibt auf, wonach.</p>
+  <p>Die Designwelt beginnt mit „Tayrona“ (2021). Was davor liegt, zählt nicht dazu. Grundlage sind die Cover vom SoundCloud-Profil seit „Tayrona“ und 111 Beiträge vom Instagram-Profil, Stand 14.12.2026. Jede Regel hier lässt sich an diesen Arbeiten zeigen. Was noch Vermutung ist, steht am Ende unter „Offen“.</p>
+  <p>Gedacht ist es für alle, die für das Label etwas bauen: Cover, Ankündigungen, Visuals, Merch, Seiten. Wer sich daran hält, muss nicht jedes Mal neu fragen, ob etwas „amante type“ ist.</p>
+</section>
+
+<section>
+  <div class="nr">01</div>
+  <h2>Rot, Schwarz, Grün</h2>
+  <p class="leit">Rot spricht. Schwarz ist die Nacht. Grün ist ihr Licht: der Matrix-Stich in den Fotos.</p>
+  <div class="farben">
+    <div class="farbe f-rot"><b>Rot</b>#D02A1E · RGB 208 42 30</div>
+    <div class="farbe f-schwarz"><b>Schwarz</b>#000000 · die Fläche</div>
+    <div class="farbe f-gruen"><b>Grün</b>#354F50 · #198576 · #7EACA8</div>
+    <div class="farbe f-weiss"><b>Weiß</b>nur klein</div>
+  </div>
+  <div class="messung">
+    <div style="background:#D72F22">#D72F22 · Herz auf „Diabla“</div>
+    <div style="background:#C62819">#C62819 · Fläche „Aquella Noche“</div>
+    <div style="background:#D02A1E">#D02A1E · Arbeitswert</div>
+  </div>
+  <div class="messung">
+    <div style="background:#354F50;color:#fff">#354F50 · Schatten im Clubfoto</div>
+    <div style="background:#198576">#198576 · Fläche „Tanzapparat“</div>
+    <div style="background:#7EACA8">#7EACA8 · Licht, Nachtsicht-Bild</div>
+  </div>
+  <p class="beleg">Alle Werte sind an den Arbeiten gemessen, der rote Arbeitswert liegt zwischen den beiden Messungen. Für das Grün gibt es noch keinen einzelnen Arbeitswert: Es kommt bisher als Farbstich im Foto vor, von dunkel bis hell.</p>
+  <ul class="regeln" style="margin-top:36px">
+    <li data-n="1">Rot ist die Farbe der Schrift und des Herzens. Kein Verlauf, kein Leuchten.</li>
+    <li data-n="2">Schwarz ist die Fläche, Rot ist die Stimme. Umgekehrt geht auch: Rot als Fläche, Schwarz als Zeichnung.</li>
+    <li data-n="3">Grün ist die Farbe des Bildes: Schatten und Licht kippen ins Grüne, wie durch eine Nachtsicht-Kamera. Grün bleibt im Foto und wird nie Schriftfarbe.</li>
+    <li data-n="4">Rot und Grün treffen sich im selben Bild nur so: grünes Foto, rotes Wort oder rotes Licht.</li>
+    <li data-n="5">Weiß nur für Kleingedrucktes und für Zeilen auf Fotos.</li>
+    <li data-n="6">Keine dritte Farbe.</li>
+  </ul>
+  <h3>Belege</h3>
+  <div class="raster quadrat">
+    <figure><img src="hb-sc-diabla-feat-eli.jpg" alt=""><figcaption>Diabla, 11/2026</figcaption></figure>
+    <figure><img src="hb-sc-wedaves-en-el-club.jpg" alt=""><figcaption>WEDAVES, Aquella Noche EP, 01/2026</figcaption></figure>
+    <figure><img src="hb-ig-10.jpg" alt=""><figcaption>Ankündigung „Cuando Diabla?“</figcaption></figure>
+    <figure><img src="hb-ig-91.jpg" alt=""><figcaption>Rot als Fläche</figcaption></figure>
+  </div>
+  <h3>Belege: Matrix-Grün</h3>
+  <div class="raster quadrat">
+    <figure><img src="hb-g-051.jpg" alt=""><figcaption>Nachtsicht, Herz aus Händen</figcaption></figure>
+    <figure><img src="hb-sc-tanzapparat.jpg" alt=""><figcaption>Tanzapparat, 12/2024</figcaption></figure>
+    <figure><img src="hb-g-091.jpg" alt=""><figcaption>Club von oben, grüner Stich</figcaption></figure>
+    <figure><img src="hb-g-017.jpg" alt=""><figcaption>Grün und Rot in einem Bild</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="nr">02</div>
+  <h2>Das Herz</h2>
+  <p class="leit">Mit der Hand gezeichnet, in einem Zug, mit einem Riss in der Mitte. Es ist das Zeichen des Labels.</p>
+  <div class="herz-buehne">
+    <div class="auf-schwarz rot"><svg><use href="#herz"/></svg><span class="skizze" style="color:#8a8580">Nachzeichnung, Skizze</span></div>
+    <div class="auf-rot" style="color:#000"><svg><use href="#herz"/></svg></div>
+  </div>
+  <p class="beleg">Die Zeichnung oben ist eine Annäherung an das Herz vom „Diabla“-Cover. Für den Einsatz braucht es die Originaldatei oder eine saubere Nachzeichnung.</p>
+  <ul class="regeln" style="margin-top:36px">
+    <li data-n="1">Das Herz bleibt gezeichnet. Dicker Stift, runde Enden, Linien dürfen überstehen. Nie geometrisch glätten.</li>
+    <li data-n="2">Einmal pro Motiv. Entweder riesig über dem ganzen Bild oder klein in der Fußzeile, nie beides.</li>
+    <li data-n="3">Rot auf Dunkel, Schwarz auf Rot, Weiß über Schrift. Keine Kontur, kein Schatten.</li>
+    <li data-n="4">Es darf über Buchstaben liegen (das A im Namen) und über Gesichter.</li>
+    <li data-n="5">Im Text heißt es <b class="rot">&lt;/3</b>. So endet eine Caption, kein Emoji.</li>
+  </ul>
+  <h3>Belege</h3>
+  <div class="raster hoch">
+    <figure><img src="hb-ig-84.jpg" alt=""><figcaption>Tourplakat 2025: Herz über dem A</figcaption></figure>
+    <figure><img src="hb-ig-4.jpg" alt=""><figcaption>Als Fahne im Club</figcaption></figure>
+    <figure><img src="hb-sc-play-daynnight.jpg" alt=""><figcaption>Play: klein, als Tattoo im Bild</figcaption></figure>
+    <figure><img src="hb-ig-98.jpg" alt=""><figcaption>Auf Kleidung</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="nr">03</div>
+  <h2>Foto zuerst</h2>
+  <p class="leit">Das Cover ist ein Foto. Die Nacht, so wie sie war: geblitzt, körnig, zu nah dran.</p>
+  <ul class="regeln">
+    <li data-n="1">Direkter Blitz oder vorhandenes Licht. Harte Schatten, glänzende Haut.</li>
+    <li data-n="2">Korn bleibt drin. Filmrand und Unschärfe sind kein Fehler. Die Schatten dürfen grün werden.</li>
+    <li data-n="3">Anschnitt statt Porträt: Beine, Hüfte, Hände, Stoff. Gesichter eher verdeckt, mit Sonnenbrille oder abgewandt.</li>
+    <li data-n="4">Ort: Club, Hotelzimmer, Auto, Straße bei Nacht. Kein Studio.</li>
+    <li data-n="5">Menschen, die wirklich da waren. Keine Stockbilder, keine erzeugten Bilder.</li>
+  </ul>
+  <h3>Belege: Cover 2026</h3>
+  <div class="raster quadrat fuenf">
+    <figure><img src="hb-sc-engel.jpg" alt=""><figcaption>Engel</figcaption></figure>
+    <figure><img src="hb-sc-play-daynnight.jpg" alt=""><figcaption>Play</figcaption></figure>
+    <figure><img src="hb-sc-esperate.jpg" alt=""><figcaption>Esperate</figcaption></figure>
+    <figure><img src="hb-sc-superar.jpg" alt=""><figcaption>Superar</figcaption></figure>
+    <figure><img src="hb-sc-manana-feat-chesca.jpg" alt=""><figcaption>Mañana</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="nr">04</div>
+  <h2>Schrift</h2>
+  <p class="leit">Vier Stimmen. Zwei schreien in Rot, zwei sprechen leise.</p>
+  <div class="stimme"><small>Ansage<br>sehr schmale, sehr fette Grotesk<br>Art: Druk Condensed<br>frei: Anton, League Gothic</small><div class="s1">Tonight 00:01</div></div>
+  <div class="stimme"><small>Titel im Bild<br>Helvetica Bold, Versalien<br>Rot, leicht durchscheinend</small><div class="s2">Serenade</div></div>
+  <div class="stimme"><small>Name und Label<br>Antiqua wie Times, Versalien<br>in die Breite gezogen</small><div class="s3">Amante</div></div>
+  <div class="stimme"><small>Erzählzeile auf Fotos<br>Times, normal<br>Weiß auf schwarzem Balken je Zeile</small><div class="s4"><span>Nobody remembers the first hundred people who showed up.</span></div></div>
+  <p class="beleg">An Nahaufnahmen der Originale bestimmt, nach Augenschein: Titel und Sachzeilen sind Helvetica, Name und Label eine Antiqua wie Times, die Ansage eine Schrift der Art Druk Condensed. Sicher ist das erst mit Davids Dateien. Gezeigt werden hier Schriften aus dem System.</p>
+  <ul class="regeln" style="margin-top:36px">
+    <li data-n="1">Höchstens ein Wort groß. Der Titel ist ein Wort oder er fehlt.</li>
+    <li data-n="2">Groß heißt Versalien und Rot. Klein heißt Weiß.</li>
+    <li data-n="3">Nie zwei laute Stimmen in einem Motiv.</li>
+    <li data-n="4">Alles Sachliche (Datum, Ort, Mitwirkende) in kleiner Grotesk, linksbündig, in Zeilen.</li>
+  </ul>
+  <h3>Belege</h3>
+  <div class="raster hoch">
+    <figure><img src="hb-ig-5.jpg" alt=""><figcaption>Ansage</figcaption></figure>
+    <figure><img src="hb-sc-wedaves-serenade.jpg" alt="" style="aspect-ratio:4/5;object-fit:cover"><figcaption>Titel im Bild</figcaption></figure>
+    <figure><img src="hb-sc-misici-remix.jpg" alt="" style="aspect-ratio:4/5;object-fit:cover"><figcaption>Titel und Remix-Zeile</figcaption></figure>
+    <figure><img src="hb-ig-36.jpg" alt=""><figcaption>Erzählzeile</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="nr">05</div>
+  <h2>Cover</h2>
+  <p class="leit">Drei Bauarten. Mehr braucht ein Release nicht.</p>
+  <div class="schema-reihe">
+    <div><div class="cover"><div class="foto"></div></div><figcaption>A · Nur Foto. Der Normalfall für Singles.</figcaption></div>
+    <div><div class="cover"><div class="foto"></div><div class="wort">Titel</div><div class="zeile"><span>EP</span><span>Künstler</span><i>&lt;/3 AMANTE</i></div></div><figcaption>B · Foto, ein Wort, Fußzeile. Für EPs und Remixe.</figcaption></div>
+    <div><div class="cover"><div class="foto"></div><svg class="gross rot"><use href="#herz"/></svg></div><figcaption>C · Foto und das große Herz. Für die wichtigen.</figcaption></div>
+  </div>
+  <ul class="regeln" style="margin-top:36px">
+    <li data-n="1">Quadrat, 3000 × 3000 px. Das Motiv muss in Briefmarkengröße lesbar bleiben.</li>
+    <li data-n="2">Fußzeile: Format · Künstler · Herz AMANTE. Klein, unten, eine Zeile.</li>
+    <li data-n="3">Remixe und Free Downloads tragen das Motiv des Originals, dazu die Remix-Zeile klein unter dem Titel.</li>
+    <li data-n="4">Kein Release ohne eigenes Cover. Das Profilbild ist kein Cover.</li>
+    <li data-n="5">Eine EP, ein Foto-Satz: gleiche Nacht, gleiches Licht für alle Tracks.</li>
+  </ul>
+  <p class="beleg">Zu Regel 4: Auf SoundCloud haben 28 von 70 Tracks ein eigenes Cover, Stand 14.12.2026.</p>
+</section>
+
+<section>
+  <div class="nr">06</div>
+  <h2>Ansage &amp; Blitz</h2>
+  <p class="leit">Ankündigungen sind Text. Fett, rot, auf Schwarz, im Takt geblitzt.</p>
+  <div class="blitz" id="blitz">
+    <div class="w" id="blitzwort">Klub</div>
+    <button type="button" id="blitzknopf">Blitz zeigen</button>
+    <span class="warn">Achtung: Lichtblitze</span>
+  </div>
+  <p class="beleg">Nachbau des gemessenen Musters, nicht das fertige Visual. Läuft nur auf Knopfdruck.</p>
+  <h3>So ist es gebaut (gemessen an zwei Reels)</h3>
+  <ul class="regeln">
+    <li data-n="a">Querformat 3:2, 1620 × 1080 px, 25 Bilder pro Sekunde, genau 13 Sekunden. Beide Reels haben dieselben Maße: Es ist eine Vorlage.</li>
+    <li data-n="b">Ein Wort füllt das ganze Bild. Vier Wörter im Kreis: CUANDO · DIABLA? · TONIGHT · 00:01.</li>
+    <li data-n="c">Jedes Wort blitzt so: 3 Bilder an, 1 aus, 2 an, 1 aus, 1 Bild umgekehrt (schwarz auf Rot), dann 12 Bilder Schwarz.</li>
+    <li data-n="d">Ein Wort alle 0,8 Sekunden, also alle zwei Schläge bei rund 146 bis 148 BPM. Der Blitz sitzt auf dem Schlag.</li>
+    <li data-n="e">Rot im Video: #CB2214, mit feinem Korn auf der Fläche. Am Ende bleibt das Schlussbild stehen.</li>
+    <li data-n="f">Davor ein eigenes Bild mit dem Warnhinweis.</li>
+  </ul>
+  <ul class="regeln" style="margin-top:36px">
+    <li data-n="1">Ein Gedanke pro Bild. Drei bis fünf Wörter, gestapelt.</li>
+    <li data-n="2">Harte Schnitte auf den Schlag. Keine weichen Blenden, kein Zoom, keine Bewegung der Schrift.</li>
+    <li data-n="3">Blitz heißt: das Wort an, aus, an, einmal umgekehrt, dann lange Schwarz. Mehr Schwarz als Bild.</li>
+    <li data-n="4">Vor jedem Blitz-Video steht ein Warnhinweis. So macht es David selbst („Warning: Flashing lights“).</li>
+    <li data-n="5">Formate: 9:16 für Reels und Storys, 4:5 für den Feed, 16:9 für die Wand.</li>
+  </ul>
+  <h3>Belege</h3>
+  <div class="raster hoch">
+    <figure><img src="hb-ig-10.jpg" alt=""><figcaption>Cuando Diabla? Tonight 00:01</figcaption></figure>
+    <figure><img src="hb-ig-5.jpg" alt=""><figcaption>T7</figcaption></figure>
+    <figure><img src="hb-ig-14.jpg" alt=""><figcaption>T7 Paris</figcaption></figure>
+    <figure><img src="hb-ig-63.jpg" alt=""><figcaption>Halobabe</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="nr">07</div>
+  <h2>Ton</h2>
+  <p class="leit">Kurz, körperlich, mit einem halben Grinsen. Englisch und Spanisch, wie es kommt.</p>
+  <div class="saetze">
+    <p>Good music, bad decisions. Diabla out now &lt;/3<small>Caption</small></p>
+    <p>music for people who make red flags look good &lt;3<small>Einblendung in einem Reel</small></p>
+    <p>See you tonight amantes<small>Die Fans heißen amantes</small></p>
+    <p>Hot dance music<small>Profilzeile</small></p>
+    <p>Cómo un dj alemán terminó con una comunidad de verdad en Perú.<small>Erzählzeile, zweisprachig mit englischer Fassung darunter</small></p>
+  </div>
+  <ul class="regeln" style="margin-top:36px">
+    <li data-n="1">Ein Satz reicht. Punkt statt Ausrufezeichen.</li>
+    <li data-n="2">Kleinschreibung in Captions ist in Ordnung, Titel und Namen bleiben wie sie sind.</li>
+    <li data-n="3">Geschichten über Menschen im Raum, nicht über Zahlen.</li>
+    <li data-n="4">Schluss mit &lt;/3, sparsam.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="nr">08</div>
+  <h2>Nicht Amante</h2>
+  <p class="leit">Woran man merkt, dass etwas danebenliegt.</p>
+  <div class="nicht">
+    <div>Eine dritte Farbe</div><div>Verläufe und Glow</div>
+    <div>Chrom und 3D</div><div>Glatte, erzeugte Bilder</div>
+    <div>Studio-Porträts</div><div>Verspielte Schriften</div>
+    <div>Drei Schriftgrößen im Wettstreit</div><div>Logos in den Ecken</div>
+  </div>
+  <h3>Wo es anfängt</h3>
+  <div class="raster quadrat" style="max-width:520px;grid-template-columns:repeat(2,1fr)">
+    <figure><img src="hb-sc-tayrona-antidote.jpg" alt=""><figcaption>Tayrona, 2021: hier beginnt die Welt</figcaption></figure>
+    <figure><img src="hb-sc-neverland.jpg" alt=""><figcaption>Neverland, 2024</figcaption></figure>
+  </div>
+  <p class="beleg">Alles vor „Tayrona“ gehört nicht zu dieser Designwelt und ist hier nicht berücksichtigt.</p>
+</section>
+
+<section>
+  <div class="nr">09</div>
+  <h2>Erster Fall</h2>
+  <p class="leit">Die nächste EP, vorläufig „KLUBMUSIC“. So sähe sie nach diesen Regeln aus.</p>
+  <div class="schema-reihe">
+    <div><div class="cover schwarz"><div class="ansage">Klub<br>music</div><div class="zeile"><span>EP</span><span>David Löhlein</span><i>&lt;/3 AMANTE</i></div></div><figcaption>Cover als Ansage: nur Schrift, Rot auf Schwarz</figcaption></div>
+    <div><div class="cover"><div class="foto"></div><div class="wort">Klubmusic</div><div class="zeile"><span>EP</span><span>David Löhlein</span><i>&lt;/3 AMANTE</i></div></div><figcaption>Cover Bauart B: Foto aus einer Nacht, ein Wort</figcaption></div>
+    <div><div class="cover schwarz"><div class="ansage" style="font-size:clamp(20px,4vw,58px)">Free<br>Download<br>&lt;/3</div></div><figcaption>Promo-Seite: eine schwarze Seite, ein Knopf, alle Tracks gratis</figcaption></div>
+  </div>
+  <p class="beleg">Skizzen zum Prinzip, keine Entwürfe. Name der EP und Trackliste stehen noch nicht fest.</p>
+</section>
+
+<section>
+  <div class="nr">10</div>
+  <h2>Offen</h2>
+  <ul class="regeln offen">
+    <li data-n="!">Das Herz gibt es als Originaldatei. Sie fehlt hier noch, bis dahin steht die Nachzeichnung.</li>
+    <li data-n="?">Schriftdateien: Stimmen Helvetica, Times und Druk, oder sind es andere Schnitte?</li>
+    <li data-n="?">Schreibweise: AMANTE, amante oder Amante?</li>
+    <li data-n="?">Bewegung: zwei Ansage-Reels sind vermessen. Die übrigen Reels (Musikvideo, Live-Mitschnitte) stehen noch aus.</li>
+  </ul>
+</section>
+
+<footer><span>AMANTE Handbuch · Fassung 0.2 · 14.12.2026</span><span>aø Media · alle gezeigten Arbeiten gehören ihren Urhebern</span></footer>
+
+<script>
+(function(){
+  var b=document.getElementById('blitz'),k=document.getElementById('blitzknopf'),w=document.getElementById('blitzwort');
+  var worte=['Klub','Music','Out','Now'],muster='1110110U000000000000',t=null;
+  function stand(c){b.classList.toggle('aus',c==='0');b.classList.toggle('um',c==='U');}
+  k.addEventListener('click',function(){
+    if(t)return; var n=0,ges=muster.length*8;
+    t=setInterval(function(){
+      if(n>=ges){clearInterval(t);t=null;w.textContent=worte[0];stand('1');return;}
+      if(n%muster.length===0)w.textContent=worte[(n/muster.length)%worte.length];
+      stand(muster[n%muster.length]);n++;
+    },40);
+  });
+})();
+</script>
+</body>
 </html>
